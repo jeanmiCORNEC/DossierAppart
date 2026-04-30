@@ -1,25 +1,10 @@
 <script setup lang="ts">
 import { Link, router } from '@inertiajs/vue3';
 
-defineProps<{
-    pays: Array<{
-        id: number;
-        code: string;
-        nom: string;
-        actif: boolean;
-    }>;
-}>();
-
 const selectedCountry = defineModel<string>('selectedCountry', { default: 'FR' });
 
 const startDossier = () => {
     router.post('/dossiers', { pays_code: selectedCountry.value });
-};
-
-const countryFlags: Record<string, string> = {
-    FR: '🇫🇷',
-    BE: '🇧🇪',
-    CH: '🇨🇭',
 };
 </script>
 

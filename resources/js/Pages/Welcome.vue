@@ -28,7 +28,7 @@ const selectedCountry = ref('FR');
 
     <div class="min-h-screen">
         <!-- Navigation -->
-        <NavBar :pays="pays" v-model:selectedCountry="selectedCountry" />
+        <NavBar v-model:selectedCountry="selectedCountry" />
 
         <!-- Hero Section -->
         <HeroSection :pays="pays" :selected-country="selectedCountry" />
