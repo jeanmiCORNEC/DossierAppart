@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import { router } from '@inertiajs/vue3';
 
 const props = defineProps<{
@@ -9,15 +8,9 @@ const props = defineProps<{
         nom: string;
         actif: boolean;
     }>;
-    selectedCountry: string;
 }>();
 
-const showModal = ref(false);
-const selectedPaysCode = ref(props.selectedCountry);
-
-const openModal = () => {
-    showModal.value = true;
-};
+const selectedPaysCode = defineModel<string>('selectedCountry', { default: 'FR' });
 
 const startDossier = () => {
     router.post('/dossiers', { pays_code: selectedPaysCode.value });
@@ -30,6 +23,10 @@ const getFlag = (code: string) => {
         CH: '🇨🇭',
     };
     return flags[code] || '🏳️';
+};
+
+const getCountryName = (code: string) => {
+    return props.pays.find(p => p.code === code)?.nom ?? code;
 };
 </script>
 
@@ -46,76 +43,89 @@ const getFlag = (code: string) => {
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <!-- Left: Text Content -->
                 <div class="text-center lg:text-left">
-                    <!-- Trust Badge -->
-                    <div
-                        class="inline-flex items-center gap-2 px-4 py-2 bg-success-light text-success border border-success/20 rounded-full text-sm font-medium mb-8">
-                        <span>🔒</span>
-                        <span>Données supprimées automatiquement sous 24h</span>
-                    </div>
 
-                    <!-- H1 -->
-                    <h1
-                        class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-secondary leading-tight mb-6">
-                        Ne laissez pas votre dossier de location devenir une
-                        <span class="text-primary">usurpation d'identité</span>.
-                    </h1>
+                  <!-- Trust Badge -->
+                  <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary border border-primary/20 rounded-full text-sm font-medium mb-8">
+                    <span>🛡️</span>
+                    <span>SSL · Stripe · RGPD · Hébergé en UE</span>
+                  </div>
 
-                    <!-- Subtitle -->
-                    <p class="text-lg sm:text-xl text-slate-600 mb-8 max-w-xl mx-auto lg:mx-0">
-                        Fusionnez vos pièces, ajoutez un filigrane <strong class="text-secondary">"DOSSIER POUR LOCATION
-                            UNIQUEMENT"</strong> indélébile et obtenez un dossier PDF unique et professionnel en <strong
-                            class="text-secondary">2 minutes</strong>.
+                  <!-- H1 -->
+                  <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-secondary leading-tight mb-6">
+                    Envoyez un dossier de location
+                    <span class="text-primary">professionnel et infalsifiable</span>
+                    — en 2 minutes.
+                  </h1>
+
+                  <!-- Subtitle -->
+                  <p class="text-lg sm:text-xl text-slate-600 mb-8 max-w-xl mx-auto lg:mx-0">
+                    Filigrane automatique sur chaque document + PDF unique à envoyer.
+                    Vous vous protégez <strong class="text-secondary">ET</strong> vous impressionnez le propriétaire.
+                    <strong class="text-secondary">4,9€ une seule fois.</strong>
+                  </p>
+
+                  <!-- Country pills -->
+                  <div class="mb-6">
+                    <p class="text-sm text-slate-500 mb-3 text-center lg:text-left">
+                      Pour quel pays constituez-vous ce dossier ?
                     </p>
-
-                    <!-- CTA -->
-                    <div id="start" class="flex flex-col items-center lg:items-start gap-2 mb-6">
-                        <button @click="openModal"
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-500 text-white text-lg font-bold rounded-xl shadow-lg shadow-primary/30 transition-all duration-200 hover:scale-105">
-                            <span>Créer mon Dossier Sécurisé</span>
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                            </svg>
-                        </button>
-                        <p class="text-xs text-slate-500 italic">
-                            Aucune inscription requise - Prêt en 2 min
-                        </p>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+                      <button
+                        v-for="pays in props.pays"
+                        :key="pays.code"
+                        @click="selectedPaysCode = pays.code"
+                        :class="[
+                          'flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 font-semibold text-sm transition-all min-h-[44px]',
+                          selectedPaysCode === pays.code
+                            ? 'bg-primary text-white border-primary shadow-md'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-primary/50'
+                        ]"
+                      >
+                        <span class="text-lg">{{ getFlag(pays.code) }}</span>
+                        <span>{{ pays.nom }}</span>
+                      </button>
                     </div>
+                  </div>
 
-                    <!-- Micro-copy -->
-                    <p class="text-sm text-slate-500">
-                        Pas de création de compte • Paiement unique
+                  <!-- CTA -->
+                  <div id="start" class="flex flex-col items-center lg:items-start gap-2 mb-6">
+                    <button @click="startDossier"
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-500 text-white text-lg font-bold rounded-xl shadow-lg shadow-primary/30 transition-all duration-200 hover:scale-105 min-h-[44px]">
+                      <span>🚀 Créer mon dossier {{ getFlag(selectedPaysCode) }} {{ getCountryName(selectedPaysCode) }} — 4,9€</span>
+                    </button>
+                    <p class="text-xs text-slate-500 italic">
+                      Sans inscription · Livraison par email
                     </p>
+                  </div>
 
-                    <!-- Trust Bar -->
-                    <div class="mt-12 pt-8 border-t border-slate-200">
-                        <p class="text-xs text-slate-400 uppercase tracking-wider mb-4">Sécurisé par</p>
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-slate-400">
-                            <div class="flex items-center gap-2">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                                </svg>
-                                <span class="text-sm font-medium">Stripe</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
-                                </svg>
-                                <span class="text-sm font-medium">SSL</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-lg">🇪🇺</span>
-                                <span class="text-sm font-medium">RGPD</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" />
-                                </svg>
-                                <span class="text-sm font-medium">Hetzner</span>
-                            </div>
-                        </div>
+                  <!-- Guarantee badge -->
+                  <div class="inline-flex items-center gap-2 px-4 py-2 bg-success-light text-success border border-success/20 rounded-lg text-sm font-medium mb-8">
+                    <span>✅</span>
+                    <span>PDF reçu dans les 5 minutes suivant votre paiement, ou remboursé</span>
+                  </div>
+
+                  <!-- Trust Bar -->
+                  <div class="mt-8 pt-8 border-t border-slate-200">
+                    <p class="text-xs text-slate-400 uppercase tracking-wider mb-4">Sécurisé par</p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-slate-400">
+                      <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        <span class="text-sm font-medium">Stripe</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                        <span class="text-sm font-medium">SSL</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-lg">🇪🇺</span>
+                        <span class="text-sm font-medium">RGPD</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+                        <span class="text-sm font-medium">Hetzner</span>
+                      </div>
                     </div>
+                  </div>
                 </div>
 
                 <!-- Right: Visual Animation -->
@@ -155,21 +165,6 @@ const getFlag = (code: string) => {
             </div>
         </div>
     </section>
-
-    <!-- Country Selection Modal -->
-    <div v-if="showModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
-        @click="showModal = false">
-        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4" @click.stop>
-            <h2 class="text-2xl font-bold text-center mb-6">Pour quel pays constituez-vous ce dossier ?</h2>
-            <div class="space-y-4">
-                <button v-for="pays in props.pays" :key="pays.id" @click="selectedPaysCode = pays.code; startDossier()"
-                    class="w-full flex items-center justify-center gap-3 px-6 py-4 bg-gray-50 hover:bg-primary hover:text-white rounded-lg transition-colors text-lg font-medium">
-                    <span class="text-2xl">{{ getFlag(pays.code) }}</span>
-                    <span>{{ pays.nom }}</span>
-                </button>
-            </div>
-        </div>
-    </div>
 </template>
 
 <style scoped>
