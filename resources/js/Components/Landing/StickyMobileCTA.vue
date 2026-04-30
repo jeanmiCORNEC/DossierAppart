@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
+import { Lock } from 'lucide-vue-next';
 
 const props = defineProps<{
     paysCode?: string;
