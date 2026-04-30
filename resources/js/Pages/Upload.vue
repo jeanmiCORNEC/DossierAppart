@@ -51,6 +51,7 @@ const selectedTypeId = ref<number | null>(null);
 const showModal = ref(false);
 const dropZoneRef = ref<InstanceType<typeof DropZone> | null>(null);
 const showCountryDropdown = ref(false);
+const showGuide = ref(false);
 
 const isSuccess = ref(props.paymentSuccess === true);
 
@@ -171,7 +172,7 @@ const getFlag = (code: string) => {
               @click="showCountryDropdown = !showCountryDropdown"
               class="text-2xl font-display font-bold text-gray-900 hover:text-primary transition-colors flex items-center gap-2"
             >
-              <span>Dossier de Location :</span>
+              <span>Votre dossier —</span>
               <span class="flex items-center gap-1">
                 <span>{{ getFlag(props.dossier.pays.code) }}</span>
                 <span>{{ props.dossier.pays.nom }}</span>
@@ -188,12 +189,48 @@ const getFlag = (code: string) => {
             </div>
           </div>
           <p class="text-sm text-gray-500 max-w-lg mx-auto">
-            Importez vos pièces une par une. Nous appliquons le filigrane instantanément.
+            Ajoutez vos documents un par un. Nous appliquons le filigrane instantanément.
           </p>
         </div>
 
         <!-- Upload Card -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-6">
+
+          <!-- Document counter + guide -->
+          <div class="flex items-center justify-between mb-2">
+            <button
+              type="button"
+              @click="showGuide = !showGuide"
+              class="text-sm text-indigo-600 hover:text-indigo-800 flex items-center gap-1 transition-colors"
+            >
+              <span>📋 Quels documents fournir en {{ getFlag(dossier.pays.code) }} {{ dossier.pays.nom }} ?</span>
+              <svg class="w-4 h-4 transition-transform" :class="{ 'rotate-180': showGuide }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <span class="text-sm font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+              {{ documents.length }} {{ documents.length <= 1 ? 'document ajouté' : 'documents ajoutés' }}
+            </span>
+          </div>
+
+          <!-- Guide collapsible -->
+          <div v-if="showGuide" class="mb-4 p-4 bg-indigo-50 rounded-xl border border-indigo-100">
+            <p class="text-xs text-indigo-700 font-semibold mb-3 uppercase tracking-wide">
+              Documents habituellement demandés
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                v-for="type in documentTypes"
+                :key="type.id"
+                class="text-xs bg-white text-indigo-700 border border-indigo-200 px-3 py-1 rounded-full font-medium"
+              >
+                {{ type.libelle }}
+              </span>
+            </div>
+            <p class="text-xs text-indigo-500 mt-3 italic">
+              💡 Ce n'est qu'un guide — ajoutez les documents demandés par votre propriétaire.
+            </p>
+          </div>
 
           <!-- Dropzone -->
           <DropZone ref="dropZoneRef" @file-selected="handleFileSelected" />
@@ -203,7 +240,7 @@ const getFlag = (code: string) => {
             <div class="relative">
               <select v-model="selectedTypeId"
                 class="block w-full pl-4 pr-10 py-3 text-base border-gray-200 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 rounded-lg bg-gray-50 text-gray-900 font-medium">
-                <option :value="null">-- Choisir le type de document --</option>
+                <option :value="null">-- Quel type de document ? --</option>
                 <option v-for="type in documentTypes" :key="type.id" :value="type.id">
                   {{ type.libelle }}
                 </option>
@@ -233,7 +270,7 @@ const getFlag = (code: string) => {
               class="w-full flex items-center justify-center px-6 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
               <UploadCloud v-if="!form.processing" class="w-5 h-5 mr-2" />
               <span v-if="form.processing">Envoi en cours...</span>
-              <span v-else>Ajouter ce document sécurisé</span>
+              <span v-else>Ajouter ce document</span>
             </button>
 
             <div v-if="form.errors.file" class="text-sm text-red-600 text-center">
