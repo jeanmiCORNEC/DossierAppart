@@ -201,7 +201,153 @@ import { Lock } from 'lucide-vue-next';
 | `resources/js/Pages/Upload.vue` | Guide collapsible, compteur, wording |
 | `resources/js/Components/Landing/StickyMobileCTA.vue` | Fix import Lock |
 
+Ajout SEO (`Welcome.vue` head + nouveau composant `FaqSection.vue`) :
+
+| Fichier | Nature des changements |
+|---|---|
+| `resources/js/Pages/Welcome.vue` | Meta description, OG tags, JSON-LD FAQ schema |
+| `resources/js/Components/Landing/TestimonialsSection.vue` → `FaqSection.vue` | Renommer + réécrire |
+
 **Aucun fichier backend à modifier.** Tous les changements sont frontend uniquement.
+
+---
+
+## SEO
+
+Objectif : se positionner sur les mots-clés à intention d'achat ("dossier location sécurisé", "filigrane dossier location", "protéger documents appartement").
+
+### 7a. Meta tags (`Welcome.vue`)
+
+Remplacer le `<Head>` actuel par :
+
+```html
+<Head>
+  <title>DossierAppart — Sécurisez votre dossier de location en 2 minutes</title>
+  <meta name="description" content="Ajoutez un filigrane indélébile sur vos documents et obtenez un PDF professionnel pour votre dossier de location. Protection contre le vol d'identité. 4,9€ · Sans inscription." />
+  <!-- Open Graph -->
+  <meta property="og:title" content="DossierAppart — Dossier de location sécurisé en 2 min" />
+  <meta property="og:description" content="Filigrane automatique, PDF professionnel, données supprimées sous 24h. 4,9€." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dossierappart.fr" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="DossierAppart — Dossier de location sécurisé" />
+  <meta name="twitter:description" content="Filigrane + PDF professionnel en 2 minutes. 4,9€ sans inscription." />
+</Head>
+```
+
+### 7b. JSON-LD FAQ Schema (`Welcome.vue`)
+
+La section FAQ ajoute des **rich results** dans Google (les questions s'affichent directement dans les résultats de recherche) :
+
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Le propriétaire va-t-il accepter un dossier avec filigrane ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Oui — le filigrane prouve votre sérieux..." }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes documents sont-ils en sécurité ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Vos fichiers sont chiffrés, hébergés en Europe..." }
+    },
+    {
+      "@type": "Question",
+      "name": "Et si je ne reçois pas le PDF ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Garantie livraison 5 min ou remboursé..." }
+    }
+  ]
+}
+</script>
+```
+
+### 7c. Alt text images
+
+- `CNIAVANT.png` → `alt="Carte d'identité sans filigrane — réutilisable par n'importe qui"`
+- `CNIAPRES.png` → `alt="Carte d'identité avec filigrane DOSSIER POUR LOCATION UNIQUEMENT — protégée"`
+- Logo → `alt="DossierAppart"` (déjà correct)
+
+### 7d. Hiérarchie des titres
+
+S'assurer que chaque section a bien H2 → H3 (pas de H2 multiples au même niveau sans H1 parent). Le nouveau H1 du hero est le seul H1 de la page.
+
+---
+
+## Mobile-first
+
+La majorité des utilisateurs arrivent sur mobile. Deux points critiques :
+
+### 8a. Upload depuis mobile : prise de photo directe
+
+Sur mobile, les utilisateurs photographient leurs documents. Ajouter l'attribut `capture` à l'input file dans `DropZone.vue` :
+
+```html
+<input type="file" accept="image/*,application/pdf" capture="environment" />
+```
+
+Cela ouvre directement la caméra sur iOS/Android au lieu du sélecteur de fichiers. Afficher un message différent sur mobile :
+
+```
+📷 Prendre une photo ou importer un fichier
+```
+au lieu de :
+```
+📁 Glissez votre fichier ici ou cliquez
+```
+
+Détecter mobile via CSS (`@media`) pour adapter le texte, pas besoin de JS.
+
+### 8b. Pills pays sur mobile
+
+Les 3 pills (France, Belgique, Suisse) doivent passer en full-width sur petit écran :
+
+```html
+<div class="flex flex-col sm:flex-row gap-3">
+  <!-- pills -->
+</div>
+```
+
+### 8c. Tailles des zones tactiles
+
+Vérifier que tous les boutons d'action ont `min-h-[44px]` (standard Apple/Google pour le touch). Le CTA principal et le bouton "Ajouter" sur la page d'upload sont prioritaires.
+
+### 8d. Texte de la dropzone adapté
+
+Ajouter dans `DropZone.vue` un texte conditionnel via media query CSS :
+
+```css
+/* Desktop */
+.dropzone-hint-desktop { display: block; }
+.dropzone-hint-mobile  { display: none; }
+
+@media (max-width: 640px) {
+  .dropzone-hint-desktop { display: none; }
+  .dropzone-hint-mobile  { display: block; }
+}
+```
+
+Fichier concerné : `resources/js/Components/DropZone.vue` (à inspecter avant d'implémenter).
+
+---
+
+## Fichiers à modifier (liste complète)
+
+| Fichier | Nature des changements |
+|---|---|
+| `resources/js/Pages/Welcome.vue` | Meta tags, OG, JSON-LD FAQ schema |
+| `resources/js/Components/Landing/HeroSection.vue` | Nouveau H1, pills pays, suppression modale, badge garantie, responsive mobile |
+| `resources/js/Components/Landing/FeatureGrid.vue` | 4 icônes distinctes lucide |
+| `resources/js/Components/Landing/HowItWorks.vue` | Étape 2 reformulée, CTA anchor |
+| `resources/js/Components/Landing/TestimonialsSection.vue` | Remplacé par FaqSection (témoignages fictifs supprimés) |
+| `resources/js/Components/Landing/NavBar.vue` | Suppression sélecteur pays |
+| `resources/js/Pages/Upload.vue` | Guide collapsible, compteur, wording simplifié |
+| `resources/js/Components/Landing/StickyMobileCTA.vue` | Fix import Lock |
+| `resources/js/Components/DropZone.vue` | Texte adapté mobile, capture="environment" |
 
 ---
 
@@ -212,3 +358,6 @@ import { Lock } from 'lucide-vue-next';
 - Sur la page d'upload, l'utilisateur sait quoi faire sans lire d'instructions
 - Zéro contenu fictif affiché (témoignages, stats, chiffres inventés)
 - Le fix `Lock` élimine l'erreur console sur mobile
+- Les FAQ apparaissent en rich results Google (JSON-LD validé)
+- Sur mobile, le bouton d'upload propose directement la caméra
+- Tous les boutons d'action ont une zone tactile ≥ 44px
