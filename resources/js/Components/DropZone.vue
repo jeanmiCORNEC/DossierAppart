@@ -74,10 +74,11 @@ defineExpose({
 
       <div>
         <h3 class="text-lg font-bold text-gray-900">
-          Glissez votre fichier ici
+          <span class="hidden sm:inline">Glissez votre fichier ici</span>
+          <span class="sm:hidden">Ajoutez votre document</span>
         </h3>
         <p class="text-sm text-gray-500 mt-1">
-          JPG, PNG ou PDF (Max 10 Mo)
+          JPG, PNG ou PDF · Max 10 Mo
         </p>
       </div>
 
@@ -85,7 +86,7 @@ defineExpose({
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-sm mx-auto">
         <!-- Camera Button -->
         <button type="button" @click="triggerCamera"
-          class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-blue-50 text-indigo-600 font-semibold rounded-lg hover:bg-blue-100 transition-colors md:hidden">
+          class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-blue-50 text-indigo-600 font-semibold rounded-lg hover:bg-blue-100 transition-colors md:hidden min-h-[44px]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
@@ -97,7 +98,7 @@ defineExpose({
 
         <!-- File Button -->
         <button type="button" @click="triggerFileInput"
-          class="col-span-1 sm:col-span-2 inline-flex items-center justify-center gap-2 px-4 py-3 bg-blue-50 text-indigo-600 font-semibold rounded-lg hover:bg-blue-100 transition-colors">
+          class="col-span-1 sm:col-span-2 inline-flex items-center justify-center gap-2 px-4 py-3 bg-blue-50 text-indigo-600 font-semibold rounded-lg hover:bg-blue-100 transition-colors min-h-[44px]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
