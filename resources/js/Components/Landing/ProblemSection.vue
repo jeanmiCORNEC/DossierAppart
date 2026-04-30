@@ -30,7 +30,7 @@
                     <div
                         class="relative w-full aspect-[1.586] bg-white rounded-lg shadow-sm border border-red-100 overflow-hidden mb-6">
                         <!-- Image CNI AVANT -->
-                        <img src="/storage/CNIAVANT.png" alt="Carte d'identité non protégée"
+                        <img src="/storage/CNIAVANT.png" alt="Carte d'identité sans filigrane — réutilisable et risquée pour votre sécurité"
                             class="w-full h-full object-cover" />
 
                         <!-- Cross overlay -->
@@ -87,7 +87,7 @@
                     <div
                         class="relative w-full aspect-[1.586] bg-white rounded-lg shadow-md border border-green-100 overflow-hidden mb-6">
                         <!-- Image CNI APRES -->
-                        <img src="/storage/CNIAPRES.png" alt="Carte d'identité sécurisée"
+                        <img src="/storage/CNIAPRES.png" alt="Carte d'identité avec filigrane DOSSIER POUR LOCATION UNIQUEMENT — protégée contre la réutilisation"
                             class="w-full h-full object-cover" />
                     </div>
 
