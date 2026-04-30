@@ -28,8 +28,8 @@
                     <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-lg mx-auto mb-4">
                         2
                     </div>
-                    <h3 class="font-semibold text-slate-800 mb-2">Payez</h3>
-                    <p class="text-sm text-slate-600">4,9€ TTC une seule fois</p>
+                    <h3 class="font-semibold text-slate-800 mb-2">Finalisez pour 4,9€</h3>
+                    <p class="text-sm text-slate-600">Paiement unique et sécurisé</p>
                 </div>
 
                 <div class="text-center">
@@ -43,9 +43,13 @@
 
             <!-- Simple CTA -->
             <div class="text-center mt-12">
-                <p class="text-slate-600 mb-4">
+                <p class="text-slate-600 mb-6">
                     Pas de compte à créer • Suppression automatique sous 24h
                 </p>
+                <a href="#start"
+                  class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-500 text-white text-lg font-bold rounded-xl shadow-lg shadow-primary/30 transition-all duration-200 hover:scale-105 min-h-[44px]">
+                  Essayer maintenant →
+                </a>
             </div>
         </div>
     </section>
