@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ShieldCheck, FileText, Trash2, CreditCard } from 'lucide-vue-next';
 </script>
 
 <template>
@@ -18,9 +19,7 @@
             <div class="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
                 <div class="flex items-start gap-4 p-6 bg-slate-50 rounded-xl">
                     <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
-                        </svg>
+                        <ShieldCheck class="w-5 h-5 text-emerald-600" />
                     </div>
                     <div>
                         <h3 class="font-semibold text-slate-800 mb-1">Filigrane incrusté</h3>
@@ -30,9 +29,7 @@
 
                 <div class="flex items-start gap-4 p-6 bg-slate-50 rounded-xl">
                     <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
-                        </svg>
+                        <FileText class="w-5 h-5 text-blue-600" />
                     </div>
                     <div>
                         <h3 class="font-semibold text-slate-800 mb-1">PDF professionnel</h3>
@@ -42,9 +39,7 @@
 
                 <div class="flex items-start gap-4 p-6 bg-slate-50 rounded-xl">
                     <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
-                        </svg>
+                        <Trash2 class="w-5 h-5 text-purple-600" />
                     </div>
                     <div>
                         <h3 class="font-semibold text-slate-800 mb-1">Suppression auto</h3>
@@ -54,9 +49,7 @@
 
                 <div class="flex items-start gap-4 p-6 bg-slate-50 rounded-xl">
                     <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-orange-600" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
-                        </svg>
+                        <CreditCard class="w-5 h-5 text-orange-600" />
                     </div>
                     <div>
                         <h3 class="font-semibold text-slate-800 mb-1">Paiement sécurisé</h3>
