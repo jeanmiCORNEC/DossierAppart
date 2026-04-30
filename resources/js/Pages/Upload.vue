@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { Head, Link, useForm, router } from '@inertiajs/vue3';
 import { CheckCircle, Mail, ArrowLeft, Lock, FileText, UploadCloud } from 'lucide-vue-next';
 import DropZone from '@/Components/DropZone.vue';
@@ -54,6 +54,15 @@ const showCountryDropdown = ref(false);
 const showGuide = ref(false);
 
 const isSuccess = ref(props.paymentSuccess === true);
+
+onMounted(() => {
+  if (isSuccess.value && typeof window.gtag === 'function') {
+    window.gtag('event', 'conversion', {
+      send_to: 'AW-16516112250/zkltCPO9jIscEPq-v8M9',
+      transaction_id: props.dossier.id,
+    });
+  }
+});
 
 const form = useForm({
   file: null as File | null,
